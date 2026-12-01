@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CSGO Market</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div id="topbar"></div>
+  <main class="container">
+    <nav class="subnav" id="categories" aria-label="Item categories"></nav>
+    <div class="market">
+      <aside class="panel filters" aria-label="Filters">
+        <section>
+          <h2>Price</h2>
+          <div class="range">
+            <div><label for="min">From ($)</label><input class="input" id="min" type="number" min="0" placeholder="0"></div>
+            <div><label for="max">To ($)</label><input class="input" id="max" type="number" min="0" placeholder="No limit"></div>
+          </div>
+          <div class="chips" id="price-chips">
+            <button class="chip" data-min="" data-max="10">Under $10</button>
+            <button class="chip" data-min="10" data-max="50">$10 - $50</button>
+            <button class="chip" data-min="50" data-max="250">$50 - $250</button>
+            <button class="chip" data-min="250" data-max="">Over $250</button>
+          </div>
+        </section>
+        <hr>
+        <section>
+          <h2>Wear</h2>
+          <div class="chips" id="wear-chips"></div>
+        </section>
+        <hr>
+        <button class="btn" id="reset" type="button">Clear filters</button>
+      </aside>
+
+      <section aria-label="Listings">
+        <div class="toolbar">
+          <input class="input search" id="q" type="search" placeholder="Search by item name" aria-label="Search by item name">
+          <select class="input" id="sort" aria-label="Sort listings">
+            <option value="newest">Newest</option>
+            <option value="price_asc">Price: low to high</option>
+            <option value="price_desc">Price: high to low</option>
+            <option value="wear_asc">Lowest float</option>
+            <option value="wear_desc">Highest float</option>
+          </select>
+        </div>
+        <p class="result-count" id="count" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+      </section>
+    </div>
+  </main>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/marketplace.js"></script>
+</body>
+</html>

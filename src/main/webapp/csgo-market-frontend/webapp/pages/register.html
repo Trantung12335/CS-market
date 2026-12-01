@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign up · CSGO Market</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div id="topbar"></div>
+  <main class="auth">
+    <form class="panel auth-card" id="register-form" novalidate>
+      <h1>Create account</h1>
+      <p class="muted">Buy and sell CS:GO skins with other players.</p>
+      <div class="alert" id="form-alert" role="alert" hidden></div>
+
+      <div class="field">
+        <label for="username">Username</label>
+        <input class="input" id="username" autocomplete="username" maxlength="20" required>
+        <span class="field-error" id="username-error"></span>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input class="input" id="email" type="email" autocomplete="email" required>
+        <span class="field-error" id="email-error"></span>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input class="input" id="password" type="password" autocomplete="new-password" required>
+        <span class="field-error" id="password-error"></span>
+      </div>
+      <div class="field">
+        <label for="confirm">Confirm password</label>
+        <input class="input" id="confirm" type="password" autocomplete="new-password" required>
+        <span class="field-error" id="confirm-error"></span>
+      </div>
+      <label class="check"><input type="checkbox" id="show-pw"> Show passwords</label>
+
+
+      <button class="btn btn-primary btn-block" type="submit">Create account</button>
+      <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+    </form>
+  </main>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/register.js"></script>
+</body>
+</html>

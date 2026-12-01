@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Listing · CSGO Market</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div id="topbar"></div>
+  <main class="container">
+    <form class="panel form-card" id="listing-form" novalidate>
+      <h1 id="form-title">New listing</h1>
+      <div class="alert" id="form-alert" role="alert" hidden></div>
+
+      <div class="field">
+        <label for="name">Item name</label>
+        <input class="input" id="name" maxlength="60" placeholder="e.g. AK-47 | Redline" required>
+        <span class="field-error" id="name-error"></span>
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select class="input" id="category" required><option value="">Choose a category</option></select>
+        <span class="field-error" id="category-error"></span>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="wear">Float value (0 – 1)</label>
+          <input class="input" id="wear" inputmode="decimal" placeholder="0.123456" required>
+          <span class="field-error" id="wear-error"></span>
+        </div>
+        <div class="field">
+          <label for="price">Price (USD)</label>
+          <input class="input" id="price" inputmode="decimal" placeholder="25.00" required>
+          <span class="field-error" id="price-error"></span>
+        </div>
+      </div>
+      <div class="preview" aria-live="polite">
+        <span class="badge" id="exterior">Exterior</span>
+        <div class="float-bar" aria-hidden="true"><span class="float-marker" id="marker" hidden></span></div>
+      </div>
+      <p class="hint" style="margin:-6px 0 16px">The exterior (Factory New, Field-Tested…) is set automatically from the float value.</p>
+
+      <div class="form-actions">
+        <a class="btn" href="my-listings.html">Cancel</a>
+        <button class="btn btn-primary" type="submit" id="save">Create listing</button>
+      </div>
+    </form>
+  </main>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/listing-form.js"></script>
+</body>
+</html>

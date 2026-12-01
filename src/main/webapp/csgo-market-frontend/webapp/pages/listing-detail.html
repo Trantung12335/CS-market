@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Listing · CSGO Market</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div id="topbar"></div>
+  <main class="container">
+    <a class="crumb" href="marketplace.html">Back to market</a>
+    <div id="detail" aria-live="polite"><p class="empty">Loading listing…</p></div>
+  </main>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Confirm purchase</h2>
+      <p class="muted" id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel">Cancel</button>
+        <button class="btn btn-primary" value="ok" id="confirm-ok">Confirm purchase</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/listing-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin · CSGO Market</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div id="topbar"></div>
+  <main class="container">
+    <h1 class="page-title">Administration</h1>
+    <p class="empty" id="state" aria-live="polite">Loading…</p>
+
+    <section id="admin" hidden>
+      <div class="tabs" id="tabs" role="group" aria-label="Admin sections">
+        <button class="chip" data-tab="reports" aria-pressed="true">Reports <span class="count" id="count-reports">0</span></button>
+        <button class="chip" data-tab="listings" aria-pressed="false">Listings</button>
+        <button class="chip" data-tab="users" aria-pressed="false">Users</button>
+      </div>
+      <p class="alert" id="msg" role="alert" hidden></p>
+      <div class="table-wrap">
+        <table class="tx" aria-label="Administration table">
+          <thead id="head"></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

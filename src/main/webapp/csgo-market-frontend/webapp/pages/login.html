@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Log in · CSGO Market</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div id="topbar"></div>
+  <main class="auth">
+    <form class="panel auth-card" id="login-form" novalidate>
+      <h1>Log in</h1>
+      <p class="muted">Demo mode: any valid email with password <strong>demo123</strong>. Use <strong>admin@market.local</strong> for the admin panel.</p>
+      <div class="alert" id="form-alert" role="alert" hidden></div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input class="input" id="email" type="email" autocomplete="email" required>
+        <span class="field-error" id="email-error"></span>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input class="input" id="password" type="password" autocomplete="current-password" required>
+        <span class="field-error" id="password-error"></span>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Log in</button>
+      <p class="auth-switch">New here? <a href="register.html">Create an account</a></p>
+    </form>
+  </main>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>
