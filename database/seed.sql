@@ -53,3 +53,10 @@ INSERT INTO reports (listing_id, reporter_id, reason, details, created_at) VALUE
   ((SELECT id FROM listings WHERE name = 'Karambit | Marble Fade'),
    (SELECT id FROM users WHERE username = 'dung'),
    'Scam or fraud', 'Price is far below market, seller may not own the item.', '2026-11-10 16:10:00');
+
+-- 6) OFFERS: 2 offers that wait for the seller's answer
+INSERT INTO offers (listing_id, buyer_id, price) VALUES
+  ((SELECT id FROM listings WHERE name = 'AWP | Medusa'),
+   (SELECT id FROM users WHERE username = 'kiro'), 210.00),
+  ((SELECT id FROM listings WHERE name = 'Desert Eagle | Blaze'),
+   (SELECT id FROM users WHERE username = 'linh'), 500.00);

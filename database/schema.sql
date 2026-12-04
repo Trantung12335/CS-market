@@ -1,3 +1,6 @@
+-- Remove old tables first, so this file can run more than 1 time.
+DROP TABLE IF EXISTS offers, reports, transactions, listings, users CASCADE;
+
 CREATE TABLE users (
   id            SERIAL PRIMARY KEY,
   username      VARCHAR(30)  NOT NULL UNIQUE,
@@ -42,3 +45,17 @@ CREATE TABLE reports (
 
 -- A user can have only 1 OPEN report for the same listing.
 CREATE UNIQUE INDEX one_open_report ON reports (listing_id, reporter_id) WHERE status = 'OPEN';
+
+-- Make offer: a buyer offers a price, the seller accepts or rejects it.
+CREATE TABLE offers (
+  id         SERIAL PRIMARY KEY,
+  listing_id INT           NOT NULL REFERENCES listings(id),
+  buyer_id   INT           NOT NULL REFERENCES users(id),
+  price      NUMERIC(10,2) NOT NULL CHECK (price > 0),
+  status     VARCHAR(10)   NOT NULL DEFAULT 'PENDING'
+             CHECK (status IN ('PENDING','ACCEPTED','REJECTED','CANCELLED')),
+  created_at TIMESTAMP     NOT NULL DEFAULT NOW()
+);
+
+-- A buyer can have only 1 PENDING offer for the same listing.
+CREATE UNIQUE INDEX one_pending_offer ON offers (listing_id, buyer_id) WHERE status = 'PENDING';
