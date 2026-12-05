@@ -1,10 +1,13 @@
 const listingId = new URLSearchParams(location.search).get('id');
 const root = $('#detail');
 const dlg = $('#confirm');
+const reportDlg = $('#report-dlg');
+REPORT_REASONS.forEach(r => $('#reason').insertAdjacentHTML('beforeend', `<option>${esc(r)}</option>`));
 let current = null;
 
 function buyControl(l) {
   const user = API.user();
+  if (l.status === 'REMOVED')            return '<button class="btn btn-block" disabled>No longer available</button>';
   if (l.status === 'SOLD')               return '<button class="btn btn-block" disabled>Sold</button>';
   if (!user)                             return `<a class="btn btn-primary btn-block" href="login.html?next=${encodeURIComponent('listing-detail.html?id=' + l.id)}">Log in to buy</a>`;
   if (user.username === l.seller)        return '<button class="btn btn-block" disabled>This is your listing</button>';
@@ -13,6 +16,7 @@ function buyControl(l) {
 
 function render(l) {
   current = l;
+  const user = API.user();
   const w = WEAR.find(x => x.code === wearCode(l.wear));
   document.title = l.name + ' · CSGO Market';
   root.innerHTML = `
@@ -25,6 +29,7 @@ function render(l) {
           <p class="price-lg">${money(l.price)}</p>
           <div id="buy-area">${buyControl(l)}</div>
           <p class="notice" id="buy-msg" role="alert" hidden></p>
+          ${user && user.username !== l.seller && l.status !== 'REMOVED' ? '<button class="btn btn-sm report-btn" id="report">Report listing</button>' : ''}
         </section>
 
         <section class="panel">
@@ -44,11 +49,13 @@ function render(l) {
             <dt>Category</dt><dd>${esc(l.category)}</dd>
             <dt>Exterior</dt><dd>${esc(w.name)}</dd>
             <dt>Seller</dt><dd>${esc(l.seller)}</dd>
-            <dt>Status</dt><dd>${l.status === 'SOLD' ? 'Sold' : 'Available'}</dd>
+            <dt>Status</dt><dd>${statusLabel(l.status)}</dd>
           </dl>
         </section>
       </div>
     </div>`;
+  const rep = $('#report');
+  if (rep) rep.onclick = () => reportDlg.showModal();
   const buy = $('#buy');
   if (buy) buy.onclick = () => {
     $('#confirm-text').textContent = `Buy ${current.name} (${current.condition}) for ${money(current.price)}?`;
@@ -69,6 +76,18 @@ dlg.addEventListener('close', async () => {
     if (err.status === 409) { render({...current, status: 'SOLD'}); showMsg('Someone else just bought this item.'); }
     else if (err.status === 401) location.href = 'login.html?next=' + encodeURIComponent('listing-detail.html?id=' + current.id);
     else { buy.disabled = false; showMsg(err.message); }
+  }
+});
+
+reportDlg.addEventListener('close', async () => {
+  const ok = reportDlg.returnValue === 'send';
+  const data = {listingId: current.id, reason: $('#reason').value, details: $('#details').value.trim()};
+  $('#report-form').reset();
+  if (!ok) return;
+  try { await API.createReport(data); showMsg('Thanks. Your report was sent to the moderators.'); }
+  catch (err) {
+    if (err.status === 401) location.href = 'login.html?next=' + encodeURIComponent('listing-detail.html?id=' + current.id);
+    else showMsg(err.message);
   }
 });
 
