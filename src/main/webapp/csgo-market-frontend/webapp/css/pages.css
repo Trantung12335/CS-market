@@ -106,3 +106,30 @@ dialog h2{font-size:18px;margin-bottom:8px}
 .preview{display:flex;align-items:center;gap:12px;margin:-4px 0 16px}
 .preview .float-bar{flex:1}
 @media (max-width:600px){.form-row{grid-template-columns:1fr}}
+
+/* Admin + reports */
+.badge-warn{color:var(--warn)}
+.badge-bad{color:var(--bad)}
+textarea.input{resize:vertical;font:inherit}
+.report-btn{margin-top:12px;background:none;color:var(--muted)}
+.report-btn:hover{color:var(--text)}
+.count{margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--panel);color:var(--text);font-size:11.5px}
+.tx .stack{max-width:360px}
+.tx .stack .muted{margin-top:2px}
+
+/* Profile */
+.alert-ok{background:rgba(34,197,94,.12);color:#86efac}
+.profile-head{margin-bottom:20px}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:48px;align-items:start}
+.profile-head h2{font-size:24px;margin-bottom:8px}
+.profile-head .muted{margin-top:10px}
+.avatar-lg{width:72px;height:72px;font-size:30px;border-radius:var(--r-md);cursor:default;flex:none}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.card-title{font-size:16px;margin-bottom:12px}
+.earn-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.earn-row:last-child{border-bottom:0}
+.earn-row a{color:var(--accent);font-weight:700}
+.input[readonly]{opacity:.6;cursor:not-allowed}
+.form-card-title{font-size:18px;margin-bottom:4px}
+.panel .hint{margin:-6px 0 14px}
+@media (max-width:900px){.profile-grid{grid-template-columns:1fr}.profile-head{flex-wrap:wrap}}

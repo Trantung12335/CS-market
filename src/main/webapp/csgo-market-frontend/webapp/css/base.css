@@ -25,3 +25,16 @@ button,input,select{font:inherit;color:inherit}
 .avatar{width:36px;height:36px;border-radius:var(--r-sm);background:linear-gradient(135deg,#22c55e,#3b82f6);display:grid;place-items:center;font-weight:700;color:#06210f}
 @media (max-width:700px){.topbar .container{gap:10px;padding:0 12px}.nav a{padding:21px 8px 19px}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Account dropdown */
+.avatar{border:0;cursor:pointer;font:inherit;font-weight:700}
+.avatar:hover{filter:brightness(1.1)}
+.menu-wrap{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 10px);z-index:30;min-width:230px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.menu[hidden]{display:none}
+.menu-head{display:grid;padding:10px 12px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.menu a,.menu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:var(--r-sm);background:none;color:var(--muted);font-weight:600;text-align:left;cursor:pointer}
+.menu a:hover,.menu button:hover,.menu a:focus-visible,.menu button:focus-visible{background:var(--panel-2);color:var(--text)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.menu .danger{color:var(--bad)}
+.menu .danger:hover{color:#fca5a5}

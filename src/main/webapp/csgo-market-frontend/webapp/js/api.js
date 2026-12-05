@@ -17,10 +17,17 @@ const API = {
   // ---------- auth ----------
   async login(email, password) {
     if (!this.USE_MOCK) return this.request('/auth/login', {method:'POST', body:JSON.stringify({email, password})});
-    if (password !== 'demo123') throw new Error('Email or password is incorrect.');
-    const username = email.split('@')[0], u = this._users().find(x => x.username === username);
-    if (u && u.status === 'SUSPENDED') throw Object.assign(new Error('This account has been suspended.'), {status: 403});
-    return {username, role: u ? u.role : 'MEMBER'};
+    const username = email.split('@')[0];
+    const pw = JSON.parse(sessionStorage.getItem('csgo_pw') || '{}');   // mock only: a real server stores a BCrypt hash
+    if (password !== (pw[username] || 'demo123')) throw new Error('Email or password is incorrect.');
+    let u = this._users().find(x => x.username === username);
+    if (!u) {   // demo convenience: any new email gets an account so the profile page has data
+      const extra = JSON.parse(sessionStorage.getItem('csgo_newusers') || '[]');
+      u = {username, email, role: 'MEMBER', joinedAt: new Date().toISOString()};
+      extra.push(u); sessionStorage.setItem('csgo_newusers', JSON.stringify(extra));
+    }
+    if (u.status === 'SUSPENDED') throw Object.assign(new Error('This account has been suspended.'), {status: 403});
+    return {username, role: u.role};
   },
 
   async register(data) {
@@ -30,6 +37,9 @@ const API = {
     const extra = JSON.parse(sessionStorage.getItem('csgo_newusers') || '[]');
     extra.push({username: data.username, email: data.email, role: 'MEMBER', joinedAt: new Date().toISOString()});
     sessionStorage.setItem('csgo_newusers', JSON.stringify(extra));
+    const pw = JSON.parse(sessionStorage.getItem('csgo_pw') || '{}');
+    pw[data.username] = data.password;
+    sessionStorage.setItem('csgo_pw', JSON.stringify(pw));
     return {username: data.username, role: 'MEMBER'};
   },
 
@@ -113,6 +123,35 @@ const API = {
     return [...SEED_TX, ...stored]
       .filter(t => t.buyer === me.username || t.seller === me.username)
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  },
+
+  // ---------- profile (always the logged-in user; the server reads the user from the session) ----------
+  async profile() {
+    if (!this.USE_MOCK) return this.request('/profile');
+    const me = this._need(), u = this._users().find(x => x.username === me.username);
+    if (!u) throw Object.assign(new Error('Account not found.'), {status: 404});
+    return u;
+  },
+
+  async updateProfile(d) {                  // d = {email}; username cannot change
+    if (!this.USE_MOCK) return this.request('/profile', {method:'PUT', body:JSON.stringify(d)});
+    const me = this._need();
+    if (this._users().some(u => u.username !== me.username && u.email.toLowerCase() === d.email.toLowerCase()))
+      throw Object.assign(new Error('That email is already in use.'), {status: 409});
+    const emails = JSON.parse(sessionStorage.getItem('csgo_emails') || '{}');
+    emails[me.username] = d.email;
+    sessionStorage.setItem('csgo_emails', JSON.stringify(emails));
+    return {};
+  },
+
+  async changePassword(d) {                 // d = {currentPassword, newPassword}
+    if (!this.USE_MOCK) return this.request('/profile/password', {method:'PUT', body:JSON.stringify(d)});
+    const me = this._need(), pw = JSON.parse(sessionStorage.getItem('csgo_pw') || '{}');
+    if (d.currentPassword !== (pw[me.username] || 'demo123'))
+      throw Object.assign(new Error('Current password is incorrect.'), {status: 403});
+    pw[me.username] = d.newPassword;
+    sessionStorage.setItem('csgo_pw', JSON.stringify(pw));
+    return {};
   },
 
   // ---------- reports ----------
@@ -207,7 +246,8 @@ const API = {
   _users() {
     const s = new Set(JSON.parse(sessionStorage.getItem('csgo_suspended') || '[]'));
     const extra = JSON.parse(sessionStorage.getItem('csgo_newusers') || '[]');
-    return [...MOCK_USERS, ...extra].map(u => ({...u, status: s.has(u.username) ? 'SUSPENDED' : 'ACTIVE'}));
+    const emails = JSON.parse(sessionStorage.getItem('csgo_emails') || '{}');
+    return [...MOCK_USERS, ...extra].map(u => ({...u, email: emails[u.username] || u.email, status: s.has(u.username) ? 'SUSPENDED' : 'ACTIVE'}));
   },
   _reports() { try { return JSON.parse(sessionStorage.getItem('csgo_reports')) || SEED_REPORTS.map(r => ({...r})); } catch { return SEED_REPORTS.map(r => ({...r})); } },
   _needAdmin() {

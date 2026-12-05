@@ -25,6 +25,24 @@
     </form>
   </dialog>
 
+  <dialog id="report-dlg" aria-labelledby="report-title">
+    <form method="dialog" id="report-form">
+      <h2 id="report-title">Report listing</h2>
+      <div class="field" style="margin-top:12px">
+        <label for="reason">Reason</label>
+        <select class="input" id="reason" required><option value="">Choose a reason</option></select>
+      </div>
+      <div class="field">
+        <label for="details">Details (optional)</label>
+        <textarea class="input" id="details" rows="3" maxlength="300"></textarea>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn btn-primary" value="send">Send report</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="../js/mock-data.js"></script>
   <script src="../js/utils.js"></script>
   <script src="../js/api.js"></script>
