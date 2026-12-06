@@ -105,4 +105,39 @@ public class UserDAO {
             }
         }
     }
+
+    // ----- profile page -----
+
+    /** The user changes their email. The username cannot change. */
+    public void updateEmail(String username, String email) throws SQLException {
+        String sql = "UPDATE users SET email = ? WHERE username = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, email);
+            ps.setString(2, username);
+            if (ps.executeUpdate() == 0) {
+                throw new SQLException("User not found: " + username);
+            }
+        } catch (SQLException e) {
+            if ("23505".equals(e.getSQLState())) {     // 23505 = UNIQUE rule broken
+                throw new SQLException("That email is already in use.", e);
+            }
+            throw e;
+        }
+    }
+
+    /** The user changes their password. The current password must be correct. */
+    public void changePassword(String username, String currentPassword, String newPassword) throws SQLException {
+        String sql = "UPDATE users SET password_hash = encode(sha256(convert_to(?, 'UTF8')), 'hex') "
+                + "WHERE username = ? AND password_hash = encode(sha256(convert_to(?, 'UTF8')), 'hex')";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, newPassword);
+            ps.setString(2, username);
+            ps.setString(3, currentPassword);
+            if (ps.executeUpdate() == 0) {
+                throw new SQLException("Current password is incorrect.");
+            }
+        }
+    }
 }

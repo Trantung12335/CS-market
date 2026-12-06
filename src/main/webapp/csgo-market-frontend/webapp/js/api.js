@@ -212,6 +212,21 @@ const API = {
     return {};
   },
 
+  // Deletes all unsold listings of a SUSPENDED seller (with their reports). SOLD listings stay.
+  async deleteUserListings(username) {
+    if (!this.USE_MOCK) return this.request('/admin/users/' + encodeURIComponent(username) + '/listings', {method:'DELETE'});
+    this._needAdmin();
+    const u = this._users().find(x => x.username === username);
+    if (!u) throw Object.assign(new Error('User not found.'), {status: 404});
+    if (u.status !== 'SUSPENDED') throw Object.assign(new Error('Suspend this user first.'), {status: 409});
+    const sold = this._sold(), db = this._db();
+    const gone = new Set(db.filter(l => l.seller === username && !sold.has(l.id)).map(l => l.id));
+    this._save(db.filter(l => !gone.has(l.id)));
+    sessionStorage.setItem('csgo_reports', JSON.stringify(this._reports().filter(r => !gone.has(r.listingId))));
+    sessionStorage.setItem('csgo_removed', JSON.stringify([...this._removed()].filter(id => !gone.has(id))));
+    return {deleted: gone.size};
+  },
+
   async resolveReport(id, action) {         // action: REMOVE_LISTING | DISMISS
     if (!this.USE_MOCK) return this.request('/admin/reports/' + encodeURIComponent(id), {method:'PUT', body:JSON.stringify({action})});
     this._needAdmin();

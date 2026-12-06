@@ -9,7 +9,7 @@ const badge = s => `<span class="badge ${badgeClass(s)}">${statusLabel(s)}</span
 const dash  = '<span class="muted">–</span>';
 const btn   = (act, id, text, danger) => `<button class="btn btn-sm ${danger ? 'btn-danger' : ''}" data-act="${act}" data-id="${esc(id)}">${text}</button>`;
 const cell  = (...buttons) => `<td><div class="actions">${buttons.join('') || dash}</div></td>`;
-const showMsg = text => { $('#msg').textContent = text; $('#msg').hidden = !text; };
+const showMsg = (text, ok) => { $('#msg').textContent = text; $('#msg').hidden = !text; $('#msg').classList.toggle('alert-ok', !!ok); };
 
 const views = {
   reports: {
@@ -43,7 +43,8 @@ const views = {
       <td>${esc(statusLabel(u.role))}</td>
       <td class="when">${fmt(u.joinedAt)}</td>
       <td>${badge(u.status)}</td>
-      ${u.role === 'ADMIN' ? cell() : u.status === 'ACTIVE' ? cell(btn('suspend', u.username, 'Suspend', true)) : cell(btn('reactivate', u.username, 'Reactivate'))}
+      ${u.role === 'ADMIN' ? cell() : u.status === 'ACTIVE' ? cell(btn('suspend', u.username, 'Suspend', true))
+        : cell(btn('reactivate', u.username, 'Reactivate'), btn('delete-listings', u.username, 'Delete listings', true))}
     </tr>`)
   }
 };
@@ -77,9 +78,14 @@ $('#tabs').addEventListener('click', e => {
 $('#rows').addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const {act, id} = b.dataset;
+  if (act === 'delete-listings' && !confirm(`Delete all unsold listings of ${id}? You cannot undo this.`)) return;
   b.disabled = true; showMsg('');
   try {
-    if (act === 'suspend' || act === 'reactivate') await API.setUserStatus(id, act === 'suspend' ? 'SUSPENDED' : 'ACTIVE');
+    if (act === 'delete-listings') {
+      const r = await API.deleteUserListings(id);
+      showMsg(`Deleted ${r.deleted} listings of ${id}.`, true);
+    }
+    else if (act === 'suspend' || act === 'reactivate') await API.setUserStatus(id, act === 'suspend' ? 'SUSPENDED' : 'ACTIVE');
     else if (act === 'remove' || act === 'restore')  await API.setListingStatus(+id, act === 'remove' ? 'REMOVED' : 'AVAILABLE');
     else                                             await API.resolveReport(+id, act === 'resolve' ? 'REMOVE_LISTING' : 'DISMISS');
   } catch (err) { showMsg(err.message); }

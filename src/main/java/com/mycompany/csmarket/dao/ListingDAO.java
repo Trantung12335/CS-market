@@ -211,16 +211,64 @@ public class ListingDAO {
         }
     }
 
-    /** Admin sets the status of any listing (AVAILABLE or REMOVED). */
+    /** Admin sets the status of any listing (AVAILABLE or REMOVED). A SOLD listing cannot change. */
     public void setListingStatus(int id, String status) throws SQLException {
-        String sql = "UPDATE listings SET status = ? WHERE id = ?";
+        String sql = "UPDATE listings SET status = ? WHERE id = ? AND status <> 'SOLD'";
 
         try (Connection conn = DBConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString (1, status);
             ps.setInt (2, id);
             if (ps.executeUpdate() == 0) {
-                throw new SQLException("Listing not found: " + id);
+                throw new SQLException("Listing not found, or already sold: " + id);
+            }
+        }
+    }
+
+    // ===== PATTERN 5: many SQL commands in ONE JDBC transaction =====
+    /**
+     * Admin: really DELETE all unsold listings (AVAILABLE + REMOVED) of a SUSPENDED seller,
+     * with their offers and reports. SOLD listings stay, because transactions point to them.
+     * Returns how many listings were deleted.
+     */
+    public int deleteUnsoldListingsOf(String username) throws SQLException {
+        String checkUser = "SELECT status FROM users WHERE username = ?";
+        // the listings to delete, used inside the next 3 commands
+        String unsold = "SELECT l.id FROM listings l JOIN users u ON l.seller_id = u.id "
+                + "WHERE u.username = ? AND l.status <> 'SOLD'";
+        // child rows first (offers, reports), then the listings: else the foreign keys stop us
+        String[] deletes = {
+            "DELETE FROM offers WHERE listing_id IN (" + unsold + ")",
+            "DELETE FROM reports WHERE listing_id IN (" + unsold + ")",
+            "DELETE FROM listings WHERE id IN (" + unsold + ")"
+        };
+
+        try (Connection conn = DBConnection.getConnection()) {
+            conn.setAutoCommit(false);                 // all 3 DELETEs, or none
+            try {
+                try (PreparedStatement ps = conn.prepareStatement(checkUser)) {
+                    ps.setString(1, username);
+                    try (ResultSet rs = ps.executeQuery()) {
+                        if (!rs.next()) {
+                            throw new SQLException("User not found: " + username);
+                        }
+                        if (!"SUSPENDED".equals(rs.getString("status"))) {
+                            throw new SQLException("Suspend this user first.");
+                        }
+                    }
+                }
+                int deleted = 0;
+                for (String sql : deletes) {
+                    try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                        ps.setString(1, username);
+                        deleted = ps.executeUpdate();  // the last one counts the listings
+                    }
+                }
+                conn.commit();
+                return deleted;
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
             }
         }
     }
