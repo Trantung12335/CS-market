@@ -14,7 +14,7 @@ public class Listing {
     private double wear;          // 0.0 - 1.0
     private double price;
     private int sellerId;
-    private String sellerName;    // username of the seller (the UI shows this)
+    private String seller;        // username of the seller (the web page reads the name "seller")
     private String status;        // AVAILABLE, SOLD or REMOVED
     private Timestamp createdAt;
 
@@ -28,7 +28,7 @@ public class Listing {
         this.wear = wear;
         this.price = price;
         this.sellerId = sellerId;
-        this.sellerName = sellerName;
+        this.seller = sellerName;
         this.status = status;
         this.createdAt = createdAt;
     }
@@ -40,13 +40,13 @@ public class Listing {
     public double getWear()         { return wear; }
     public double getPrice()        { return price; }
     public int getSellerId()        { return sellerId; }
-    public String getSellerName()   { return sellerName; }
+    public String getSellerName()   { return seller; }
     public String getStatus()       { return status; }
     public Timestamp getCreatedAt() { return createdAt; }
 
     @Override
     public String toString() {
         return "Listing{" + id + ", " + name + ", " + condition + ", $" + price
-                + ", seller=" + sellerName + ", " + status + "}";
+                + ", seller=" + seller + ", " + status + "}";
     }
 }

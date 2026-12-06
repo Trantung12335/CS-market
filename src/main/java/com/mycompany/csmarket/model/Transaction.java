@@ -13,8 +13,8 @@ public class Transaction {
     private String itemName;      // e.g. "AWP | Redline"
     private String condition;     // Factory New, Minimal Wear, ...
     private double price;         // the price paid (list price or accepted offer)
-    private String buyerName;
-    private String sellerName;
+    private String buyer;         // the web page reads "buyer"
+    private String seller;        // the web page reads "seller"
     private String status;        // COMPLETED
     private Timestamp createdAt;
 
@@ -25,8 +25,8 @@ public class Transaction {
         this.itemName = itemName;
         this.condition = condition;
         this.price = price;
-        this.buyerName = buyerName;
-        this.sellerName = sellerName;
+        this.buyer = buyerName;
+        this.seller = sellerName;
         this.status = status;
         this.createdAt = createdAt;
     }
@@ -36,14 +36,14 @@ public class Transaction {
     public String getItemName()     { return itemName; }
     public String getCondition()    { return condition; }
     public double getPrice()        { return price; }
-    public String getBuyerName()    { return buyerName; }
-    public String getSellerName()   { return sellerName; }
+    public String getBuyerName()    { return buyer; }
+    public String getSellerName()   { return seller; }
     public String getStatus()       { return status; }
     public Timestamp getCreatedAt() { return createdAt; }
 
     @Override
     public String toString() {
         return "Transaction{" + id + ", " + itemName + ", $" + price
-                + ", " + sellerName + " -> " + buyerName + ", " + status + "}";
+                + ", " + seller + " -> " + buyer + ", " + status + "}";
     }
 }

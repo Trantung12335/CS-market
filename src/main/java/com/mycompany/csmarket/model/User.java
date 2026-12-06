@@ -40,6 +40,10 @@ public class User {
         return "ADMIN".equals(role);
     }
 
+    public boolean isSuspended() {
+        return "SUSPENDED".equals(status);
+    }
+
     @Override
     public String toString() {
         return "User{" + id + ", " + username + ", " + role + ", " + status + "}";

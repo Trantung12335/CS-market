@@ -13,8 +13,8 @@ public class Offer {
     private String itemName;      // from a JOIN with "listings"
     private double listingPrice;  // the seller's price, to compare with the offer
     private double price;         // the price the buyer offers
-    private String buyerName;
-    private String sellerName;
+    private String buyer;         // the web page reads "buyer"
+    private String seller;        // the web page reads "seller"
     private String status;        // PENDING, ACCEPTED, REJECTED or CANCELLED
     private Timestamp createdAt;
 
@@ -25,8 +25,8 @@ public class Offer {
         this.itemName = itemName;
         this.listingPrice = listingPrice;
         this.price = price;
-        this.buyerName = buyerName;
-        this.sellerName = sellerName;
+        this.buyer = buyerName;
+        this.seller = sellerName;
         this.status = status;
         this.createdAt = createdAt;
     }
@@ -36,14 +36,14 @@ public class Offer {
     public String getItemName()     { return itemName; }
     public double getListingPrice() { return listingPrice; }
     public double getPrice()        { return price; }
-    public String getBuyerName()    { return buyerName; }
-    public String getSellerName()   { return sellerName; }
+    public String getBuyerName()    { return buyer; }
+    public String getSellerName()   { return seller; }
     public String getStatus()       { return status; }
     public Timestamp getCreatedAt() { return createdAt; }
 
     @Override
     public String toString() {
         return "Offer{" + id + ", " + itemName + ", $" + price + " (list $" + listingPrice + ")"
-                + ", " + buyerName + " -> " + sellerName + ", " + status + "}";
+                + ", " + buyer + " -> " + seller + ", " + status + "}";
     }
 }

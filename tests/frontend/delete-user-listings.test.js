@@ -21,6 +21,7 @@ function loadApi() {
     vm.runInContext(fs.readFileSync(path.join(JS, f), 'utf8'), ctx, {filename: f});
   }
   const API = vm.runInContext('API', ctx);
+  API.USE_MOCK = true;                                 // test the demo version, not the real server
   API.setUser({username: 'admin', role: 'ADMIN'});
   return {API, store};
 }
