@@ -1,7 +1,7 @@
 // Single place that talks to the backend. Flip USE_MOCK to false when the Servlets are ready.
 const API = {
-  USE_MOCK: true,
-  BASE: '/api',
+  USE_MOCK: false,
+  BASE: '/csmarket/api',   // the app runs at /csmarket (see META-INF/context.xml)
 
   async request(path, options = {}) {
     const res = await fetch(this.BASE + path, {
@@ -191,7 +191,11 @@ const API = {
   // ---------- session (mock only; the real app uses the server session) ----------
   user()    { try { return JSON.parse(sessionStorage.getItem('csgo_user')); } catch { return null; } },
   setUser(u){ sessionStorage.setItem('csgo_user', JSON.stringify(u)); },
-  logout()  { sessionStorage.removeItem('csgo_user'); },
+  logout()  {
+    sessionStorage.removeItem('csgo_user');
+    // keepalive: the request still finishes when the page reloads right after this call
+    if (!this.USE_MOCK) fetch(this.BASE + '/auth/logout', {method: 'POST', credentials: 'same-origin', keepalive: true});
+  },
 
   // ---------- mock helpers ----------
   _need() {
