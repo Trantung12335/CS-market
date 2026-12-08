@@ -88,6 +88,28 @@ public class DbMarketService implements MarketService {
         return db(() -> userDAO.findUser(username));
     }
 
+    // ----- profile -----
+
+    @Override
+    public void updateEmail(String username, String email) {
+        if (email == null || !email.matches("\\S+@\\S+\\.\\S+")) {
+            throw new IllegalArgumentException("Enter a valid email address.");
+        }
+        db(() -> { userDAO.updateEmail(username, email); return null; }); // email taken -> 409
+    }
+
+    @Override
+    public void changePassword(String username, String currentPassword, String newPassword) {
+        if (newPassword == null || newPassword.length() < 8 || !newPassword.matches(".*[A-Za-z].*") || !newPassword.matches(".*\\d.*")) {
+            throw new IllegalArgumentException("Use at least 8 characters, with a letter and a number.");
+        }
+        try {
+            userDAO.changePassword(username, currentPassword, newPassword);
+        } catch (SQLException e) {
+            throw new SecurityException(e.getMessage()); // wrong current password -> 403
+        }
+    }
+
     // ----- listings -----
 
     @Override

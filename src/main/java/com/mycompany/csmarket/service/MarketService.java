@@ -31,6 +31,14 @@ public interface MarketService {
     /** Returns null when there is no user with this name. */
     User findUser(String username);
 
+    // ----- profile -----
+
+    /** The user changes their email. The username cannot change. */
+    void updateEmail(String username, String email);
+
+    /** The user changes their password. The current password must be correct. */
+    void changePassword(String username, String currentPassword, String newPassword);
+
     // ----- listings -----
 
     /** Only AVAILABLE listings. minPrice and maxPrice can be null (no limit). An empty exteriors list means all. */
